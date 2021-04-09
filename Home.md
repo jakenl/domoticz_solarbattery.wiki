@@ -2,13 +2,13 @@
 
 ## Background
 ### History
-With new legislation in The Netherlands, starting from 2020, it is likely that solar panel owners in the Netherlands will receive less money for energy that they feed into the electricity grid then what they pay for energy that they retrieve from that same electricity grid.
+With new legislation in The Netherlands, starting from 2022-2023?, it is likely that (solar) energy that is fed back to the grid, will be of less value than the energy that is used from that same electricity grid. 
 
 Currently, solar panel owners can use the electricity grid as one big solar battery with a 100% efficiency. The value of the ‘generate’ meter will be deducted from the ‘usage’ meter, meaning that both meters are considered to be equal in value per kWh. However, the biggest portion of the kWh price is (energy) taxes, but also partially usage of the electricity grid. Considering the value of generated and used electricity equal in value can be considered as subsidies. Unfortunately for solar panel owners the Dutch government wants to use those subsidies to develop other opportunities for clean energy, since solar energy is considered to be mature by now.
 
-Since this forum is not meant for political topics, but for technical solutions, let’s move on to counter measures, how to optimize our systems for maximum financial / electrical profit. With a solar system it is inevitable that generation and usage of electricity is not balanced. A battery, like for instance the Tesla Powerwall, will be a good solution to store the surplus of generated energy locally ‘behind the meter’. There where the solar panel owner is in charge.
+Since this forum is not meant for political topics, but for technical solutions, let’s move on to 'counter measures', how to optimize our systems for maximum financial / electrical profit. With a solar system it is inevitable that generation and usage of electricity is not balanced. A battery, like for instance the Tesla Powerwall, will be a good solution to store the surplus of generated energy locally ‘behind the meter’. There where the solar panel owner is in charge.
 
-The question is, what size battery should I buy? It is not recommended to be too small, it will be full and empty much too fast. Not too big either, it doesn’t make sense to fill the battery on a sunny summer day to the top, use it for your nightly consumption and find the battery the next morning still half full, leaving only half the battery available for charging on day 2. Ideally the battery tips the ‘full’ and the ‘empty’ point each day without overshoot in both directions.
+The question is, what size battery should I buy? It is not recommended to buy too small, the battery will be full and empty too quickly. Not too big either, it doesn’t make sense to fill a battery on a sunny summer day to the top, use it for the nightly consumption and find the battery the next morning still half full, leaving only half the battery available for charging on day 2. Ideally the battery tips the ‘full’ and the ‘empty’ point each day without overshoot in both directions.
 
 ### Technical
 Well, Domoticz can be used for making the right choice. With 3 virtual devices the presence of a solar battery behind the meter can be simulated. It is up to the user to tweak the capacity of the virtual battery to find the sweet spot for max use of the battery through the year. In my case I started with a 4000 Wh virtual battery. Already in the spring I saw that the battery reached ‘full’ and ‘empty’ point on a lot of days in a row. I therefore increased the battery (for free 😉 ) to 5000Wh, in order to store more solar energy and consume from it as well. In my case the 5000 Wh battery works much better than the 4000Wh one. In the attached graph it can be seen that the ‘purchase’ of the additional 1000 Wh was done in the middle of August of this year.
@@ -16,8 +16,8 @@ Well, Domoticz can be used for making the right choice. With 3 virtual devices t
 The script doesn’t take into consideration the cost/reward for a bigger/small battery. The meter logs can be exported to Excel for more precise financial calculation.
 
 ## Installation
-### Prerequisities
-An existing energy meter in Domoticz. This may be a P1-meter or 2 seperate energy meters for consumption from the grid and production to the grid.
+### prerequisites
+An existing energy meter in Domoticz. This may be a P1-meter or 2 separate energy meters for consumption from the grid and production to the grid.
 
 ### New virtual devices to be created
 3 virtual devices need to be added
@@ -27,7 +27,7 @@ An existing energy meter in Domoticz. This may be a P1-meter or 2 seperate energ
 3. Electricity meter that shows the lost power and energy due to a full and empty battery
 
 2 Domoticz user variables need to be added
-1. The capacity of the the simulated battey
+1. The capacity of the the simulated battery
 2. The maximum power of the simulated inverter for the battery
 
 ### Script
@@ -58,4 +58,7 @@ For the solar battery, 2 things have to be taken into consideration:
 Change the log level within the script to LOG_ERROR to have the least amount of logging
 
 ### Domoticz level
-Change the dzvents settings in the Domoticz settings (Tab 'Other')
+Change the dzvents settings in the Domoticz Settings (Tab 'Other'), scroll down to 'dzVents'
+* Reduce overall logging of dzVents, by changing the Log level to 'Errors only'
+* Avoid frequent 'Event announcements' in the log file, by disabling the 'log event script triggers' switch
+![dzVents logging settings](<img src="https://www.domoticz.com/forum/download/file.php?id=26053" alt="logging.png"/>)
