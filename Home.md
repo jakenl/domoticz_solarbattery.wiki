@@ -11,6 +11,7 @@
   * [New virtual devices to be created](#new-virtual-devices-to-be-created)
   * [Script](#script)
 - [Recommended settings](#recommended-settings)
+  * [Battery example](#Battery-example)
   * [Battery size](#battery-size)
   * [Battery inverter capacity](#battery-inverter-capacity)
   * [Script interval](#script-interval)
@@ -86,6 +87,15 @@ An existing energy meter in Domoticz. This may be a P1-meter or 2 separate energ
 * Choose a script interval: some P1-meters update every second, others every 10 seconds. For accuracy it is not important to update the battery devices with a high frequency
 
 ## Recommended settings
+### Battery example
+[Panasonic Residential Storage Battery System LJ-SK84A](https://www.panasonic.com/au/support/product-archives/energy-solutions/residential-storage-battery-system/lj-sk84a.specs.html):
+* Capacity: 8.0kWh (script uses Wh: 8000 Wh)
+* Maximum power (inverter size): 2kW, script uses W: 2000W)
+
+[Tesla Powerwall](https://www.tesla.com/sites/default/files/pdfs/powerwall/Powerwall%202_AC_Datasheet_nl.pdf):
+* Capacity: 13.5kWh
+* Maximum Power: 5kW (continious), 7kW for 10 seconds
+
 ### Battery size
 Although a virtual battery is 'free', a physical one isn't, both in size and cost. In countries with a clear winter and summer season and PV as the energy generator, it might be better to choose a smaller battery:
 * Winter months: PV generates only little energy. Most of this is consumed instantly, only some can be stored in the battery. In these months there won't be enough energy generated to even fill the battery
